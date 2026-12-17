@@ -1,0 +1,216 @@
+{
+  "base_params": 6628,
+  "betas": {
+    "0.0": {
+      "kl_label_distribution": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "logratio_margin": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "preference_accuracy": {
+        "mean": 0.75,
+        "std": 0.0
+      },
+      "reward_margin": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "source_accuracy": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "target_accuracy": {
+        "mean": 0.75,
+        "std": 0.0
+      },
+      "trainable_params": 6628
+    },
+    "0.1": {
+      "kl_label_distribution": {
+        "mean": 2.3417,
+        "std": 0.2158
+      },
+      "logratio_margin": {
+        "mean": 14.2372,
+        "std": 0.1988
+      },
+      "preference_accuracy": {
+        "mean": 0.9573,
+        "std": 0.0029
+      },
+      "reward_margin": {
+        "mean": 1.4237,
+        "std": 0.0199
+      },
+      "source_accuracy": {
+        "mean": 0.5052,
+        "std": 0.04
+      },
+      "target_accuracy": {
+        "mean": 0.6885,
+        "std": 0.0409
+      },
+      "trainable_params": 6628
+    },
+    "0.3": {
+      "kl_label_distribution": {
+        "mean": 1.56,
+        "std": 0.1517
+      },
+      "logratio_margin": {
+        "mean": 12.2723,
+        "std": 0.0675
+      },
+      "preference_accuracy": {
+        "mean": 0.9833,
+        "std": 0.0078
+      },
+      "reward_margin": {
+        "mean": 3.6817,
+        "std": 0.0203
+      },
+      "source_accuracy": {
+        "mean": 0.7021,
+        "std": 0.0457
+      },
+      "target_accuracy": {
+        "mean": 0.8667,
+        "std": 0.069
+      },
+      "trainable_params": 6628
+    },
+    "0.5": {
+      "kl_label_distribution": {
+        "mean": 1.3979,
+        "std": 0.0686
+      },
+      "logratio_margin": {
+        "mean": 9.3454,
+        "std": 0.0571
+      },
+      "preference_accuracy": {
+        "mean": 0.9802,
+        "std": 0.009
+      },
+      "reward_margin": {
+        "mean": 4.6727,
+        "std": 0.0286
+      },
+      "source_accuracy": {
+        "mean": 0.7344,
+        "std": 0.0092
+      },
+      "target_accuracy": {
+        "mean": 0.8896,
+        "std": 0.0405
+      },
+      "trainable_params": 6628
+    },
+    "1.0": {
+      "kl_label_distribution": {
+        "mean": 1.1421,
+        "std": 0.0479
+      },
+      "logratio_margin": {
+        "mean": 5.8305,
+        "std": 0.0252
+      },
+      "preference_accuracy": {
+        "mean": 0.9344,
+        "std": 0.0155
+      },
+      "reward_margin": {
+        "mean": 5.8305,
+        "std": 0.0252
+      },
+      "source_accuracy": {
+        "mean": 0.7625,
+        "std": 0.0135
+      },
+      "target_accuracy": {
+        "mean": 0.8229,
+        "std": 0.0156
+      },
+      "trainable_params": 6628
+    }
+  },
+  "checks": {
+    "beta0_policy_is_reference": true,
+    "reference_frozen": true
+  },
+  "evals": [
+    {
+      "name": "param count exact: policy = reference = 6628",
+      "passed": true
+    },
+    {
+      "name": "split/pair sizes exact: 690 source-train, 240 train pairs, 320 test pairs",
+      "passed": true
+    },
+    {
+      "name": "reference stayed frozen through every beta arm (all seeds)",
+      "passed": true
+    },
+    {
+      "name": "beta=0 sanity: policy is bit-identical to the reference (all seeds)",
+      "passed": true
+    },
+    {
+      "name": "beta=0 sanity: reward margin and KL stay flat at exactly 0",
+      "passed": true
+    },
+    {
+      "name": "BEFORE: reference preference accuracy 0.75 (wins core, loses every shift pair)",
+      "passed": true
+    },
+    {
+      "name": "BEFORE: reference target accuracy 0.75, source accuracy 1.00",
+      "passed": true
+    },
+    {
+      "name": "AFTER beta=0.5: held-out preference accuracy >= 0.95",
+      "passed": true
+    },
+    {
+      "name": "AFTER beta=0.5: target accuracy in [0.84, 0.94] (learns most, not all)",
+      "passed": true
+    },
+    {
+      "name": "AFTER beta=0.5: implicit reward margin > 3 (beta-scaled log-ratio gap)",
+      "passed": true
+    },
+    {
+      "name": "drift is priced by beta: KL(beta=0.1) > KL(beta=1.0) on the label distribution",
+      "passed": true
+    },
+    {
+      "name": "honest negative: beta=0.1 target accuracy < beta=0.5 (drift damages argmax)",
+      "passed": true
+    },
+    {
+      "name": "beta=1.0 is the most conservative trained arm on source accuracy",
+      "passed": true
+    },
+    {
+      "name": "preference accuracy never reaches 1.00 at any beta (no saturation claim)",
+      "passed": true
+    }
+  ],
+  "experiment": "dpo-beta-sweep",
+  "n_seeds": 3,
+  "reference": {
+    "preference_accuracy": 0.75,
+    "source_accuracy": 1.0,
+    "target_accuracy": 0.75
+  },
+  "sizes": {
+    "source_test": 320,
+    "source_train": 690,
+    "test_pairs": 320,
+    "train_pairs": 240
+  },
+  "summary": "14/14 evals passed"
+}
